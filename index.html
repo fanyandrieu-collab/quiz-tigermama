@@ -135,6 +135,254 @@ const LINKS={
   mi:"https://www.etsy.com/listing/4631468853",
   kit:"https://contact-tigermama.systeme.io/kit1tigermama"
 };
+// A = Stratège Épuisée, B = Pompière, C = Négociatrice en Formation, D = Reine du Silence
+const Q=[
+ {q:"7 h 45, il faut partir. Chez toi, ça ressemble à quoi ?",o:[
+  ["Tout est prêt depuis la veille… parce que c'est moi qui ai tout préparé.","A"],
+  ["Une chaussure introuvable, quelqu'un qui pleure, et moi qui crie « on va être en retard ! ».","B"],
+  ["J'ai demandé de l'aide hier soir. Ce matin, je finis le travail moi-même.","C"],
+  ["Je gère sans rien dire. Personne ne remarque, de toute façon.","D"]]},
+ {q:"Les devoirs du soir, c'est plutôt…",o:[
+  ["Planning au frigo, code couleur, rappels : je suis la seule à le lire.","A"],
+  ["Un bras de fer qui finit souvent en larmes (parfois les miennes).","B"],
+  ["J'ai demandé à l'autre parent de s'en charger. Ça a duré deux jours.","C"],
+  ["Je m'en occupe, c'est plus simple que d'en parler.","D"]]},
+ {q:"Ta charge mentale, si c'était une appli ouverte sur ton téléphone ?",o:[
+  ["Un tableur de 14 onglets, impeccable, que je suis seule à mettre à jour.","A"],
+  ["47 notifications non lues et une batterie à 3 %.","B"],
+  ["Une messagerie pleine de « tu peux… ? » restés sans réponse.","C"],
+  ["Une note fermée à clé que personne ne voit.","D"]]},
+ {q:"Quand ton enfant fait une grosse colère, tu…",o:[
+  ["Applique le plan prévu… et tu notes de revoir le plan.","A"],
+  ["Montes dans les tours avec lui, puis tu t'en veux.","B"],
+  ["Appelles du renfort, puis tu reprends la main parce que « ce n'est pas comme ça ».","C"],
+  ["Encaisses en silence et tu attends que ça passe.","D"]]},
+ {q:"Un moment rien que pour toi cette semaine ?",o:[
+  ["Je l'ai planifié… puis déplacé trois fois.","A"],
+  ["Ha. Ha. Ha.","B"],
+  ["J'ai demandé qu'on me le laisse. On m'a appelée au bout de 10 minutes.","C"],
+  ["Je n'ai même pas osé le demander.","D"]]},
+ {q:"Dans le couple, la répartition des tâches, c'est…",o:[
+  ["Moi qui pense, l'autre qui exécute (quand je donne la liste).","A"],
+  ["Un sujet qui explose quand je suis à bout.","B"],
+  ["Je demande, ça finit en « laisse, je vais le faire ».","C"],
+  ["J'ai arrêté d'en parler : ça finit toujours en dispute.","D"]]},
+ {q:"Le soir, une fois les enfants couchés, tu te dis…",o:[
+  ["« Bon, demain il faut penser à… » (liste de 14 choses).","A"],
+  ["« J'ai encore crié. Demain, je ferai autrement. »","B"],
+  ["« Pourquoi c'est plus long d'expliquer que de faire ? »","C"],
+  ["« Encore moi. » Mais je ne le dis à personne.","D"]]},
+ {q:"Si une baguette magique changeait une seule chose demain matin…",o:[
+  ["Que la maison tourne sans que je sois la seule à tout penser.","A"],
+  ["Des matins sans cris, une tête enfin vide.","B"],
+  ["Qu'on fasse ce que je demande, sans que je doive repasser derrière.","C"],
+  ["Oser dire ce qui ne va pas, sans que ça tourne au conflit.","D"]]}
+];
+const P={
+ A:{nom:"La Stratège Épuisée",tag:"Tu as des plannings, des listes, des codes couleur. Et tu es la seule à les lire.",
+  txt:"Tu es organisée, fiable, la tour de contrôle de la famille. Rien ne t'échappe… sauf toi. Ta force, c'est l'anticipation. Ton piège, c'est que tout repose sur ta tête : à force de tout prévoir, plus personne ne prend d'initiative, et ta charge mentale ne descend jamais.",
+  tips:["Ce soir, choisis UNE tâche qui revient chaque semaine et transmets-la en entier, y compris le fait d'y penser.","Remplace « tu peux m'aider ? » par « à partir de lundi, c'est toi qui gères le sac de sport ».","Bloque 20 minutes pour toi dans l'agenda, et traite-les comme un rendez-vous chez le médecin."],
+  why:"La Trousse de survie te donne les outils à imprimer pour déléguer sans tout réexpliquer : tableau des missions, contrat familial, rituels du matin."},
+ B:{nom:"La Pompière",tag:"Tu éteins tous les feux, tout le temps. Et personne ne voit que ça brûle surtout dans ta tête.",
+  txt:"Tu es une maman entière, passionnée, qui donne tout. Mais la maison fonctionne en mode urgence : retards, crises, cris, puis culpabilité. Ce n'est pas toi le problème, c'est l'absence de système. Quand les routines tiennent toutes seules, les incendies s'arrêtent avant de démarrer.",
+  tips:["Vide ta tête sur une feuille. Tout. Puis entoure ce que personne d'autre que toi ne sait : c'est ta liste de départ.","Prépare le matin… la veille : vêtements, sacs, petit-déjeuner, tout ce qui peut l'être.","Choisis UN moment chaud (matin, devoirs ou coucher) et attaque-toi seulement à celui-là cette semaine."],
+  why:"La Trousse de survie contient les routines visuelles et les fiches anti-crise à afficher dès ce soir : les enfants savent quoi faire, tu n'as plus besoin de crier."},
+ C:{nom:"La Négociatrice en Formation",tag:"Tu demandes. Mais ça finit en « laisse, je vais le faire ».",
+  txt:"Tu as fait le plus dur : tu as compris qu'il fallait demander. Le hic, c'est que tes demandes sonnent comme des options, et que tu repasses derrière dès que ce n'est pas fait à ta façon. Résultat : tu fais deux fois le travail. La bonne nouvelle : ça se règle avec quelques phrases bien choisies.",
+  tips:["Écris ta phrase de demande à l'avance, sans « si tu peux » à la fin. Puis tais-toi : le silence fait partie de la phrase.","Accepte le « pas comme moi » : une tâche faite à 80 % par quelqu'un d'autre vaut mieux qu'une tâche refaite par toi.","Fixe un délai clair (« avant dimanche 18 h ») plutôt que « quand tu peux »."],
+  why:"La Trousse de survie t'apporte les modèles de phrases et le contrat familial à imprimer : tes demandes deviennent claires, et elles tiennent."},
+ D:{nom:"La Reine du Silence",tag:"Tu ne demandes plus. Parce que ça ne sert à rien, ou parce que ça crée des disputes.",
+  txt:"Tu portes beaucoup, en silence, pour garder la paix. Tu n'es pas résignée : tu es épuisée de devoir expliquer. Mais ce silence te coûte cher, et personne autour de toi ne mesure ce que tu fais. On ne commence pas par une grande discussion : on commence par voir.",
+  tips:["Pendant 3 jours, note chaque fois que tu penses « encore moi ». Rien d'autre. On commence par voir.","Choisis UN petit sujet sans enjeu pour t'entraîner à demander, au calme, pas au milieu d'une crise.","Garde 10 minutes par jour où personne ne peut te demander quoi que ce soit."],
+  why:"La Trousse de survie t'aide à poser les choses sans conflit : des outils visuels qui parlent à ta place, à afficher dès ce soir."}
+};
+const OFF={
+ trousse:{c:"#ef7d9a",titre:"La Trousse de survie",prix:"7 €",cta:"Je prends la Trousse"},
+ mi:{c:"#f2a98a",titre:"Mission Impossible (tome 1)",prix:"9,90 €",cta:"Je découvre le livre"},
+ kit:{c:"#1d2547",titre:"Le Kit de survie : ton plan complet par profil",prix:"27 €",cta:"Je découvre le Kit"}
+};
+const $=id=>document.getElementById(id);
+let i=0,ans=[];
+function show(id){["s-intro","s-quiz","s-mail","s-result"].forEach(s=>$(s).hidden=s!==id);const el=$(id);el.classList.remove("fade");void el.offsetWidth;el.classList.add("fade");window.scrollTo({top:0,behavior:"smooth"})}
+function render(){
+  const it=Q[i];$("qnum").textContent=`Question ${i+1} sur ${Q.length}`;$("bar").style.width=(i/Q.length*100)+"%";
+  $("qtext").textContent=it.q;const box=$("opts");box.innerHTML="";
+  // ordre mélangé mais stable par question
+  const order=[0,1,2,3].sort((a,b)=>((a*7+i*3)%4)-((b*7+i*3)%4));
+  order.forEach(k=>{const [t,p]=it.o[k];const b=document.createElement("button");b.className="opt"+(ans[i]===p?" sel":"");b.type="button";b.textContent=t;
+    b.onclick=()=>{ans[i]=p;b.classList.add("sel");setTimeout(()=>{i++;if(i<Q.length){render();show("s-quiz")}else{$("bar").style.width="100%";show("s-mail")}},220)};box.appendChild(b)});
+  $("prev").hidden=i===0;
+}
+function profile(){const c={A:0,B:0,C:0,D:0};ans.forEach(a=>c[a]++);
+  // égalité : la dernière question (le vœu) départage
+  const max=Math.max(...Object.values(c));const top=Object.keys(c).filter(k=>c[k]===max);return top.includes(ans[7])?ans[7]:top[0]}
+function result(key,prenom){
+  const p=P[key],o=OFF.trousse;
+  const others=["kit","mi"];
+  $("s-result").innerHTML=`<span class="result-badge">Ton profil</span>
+  <h2>${prenom?esc(prenom)+", tu es ":"Tu es "}${p.nom}<span class="mark">${p.tag}</span></h2>
+  <p>${p.txt}</p>
+  <h3 style="font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:22px;margin-top:18px">Tes 3 gestes pour cette semaine</h3>
+  <ol class="tips">${p.tips.map(t=>`<li>${t}</li>`).join("")}</ol>
+  <div class="offer"><div class="book" style="background:${o.c}"><span>${o.titre}</span></div><div><h3>${o.titre}</h3><div class="price">${o.prix}</div><p style="margin:6px 0 10px;font-size:15px">${p.why}</p><a class="btn" href="${LINKS.trousse}" target="_blank" rel="noopener">${o.cta}</a></div></div>
+  <p style="margin-top:22px;font-weight:900">Pour aller plus loin</p>
+  <div class="more">${others.map(k=>`<a href="${LINKS[k]}" target="_blank" rel="noopener"><i class="mini" style="background:${OFF[k].c}"></i>${OFF[k].titre}<b>${OFF[k].prix}</b></a>`).join("")}</div>
+  <p class="small" style="margin-top:18px">Tu reçois aussi mes conseils par email. Pense à regarder tes promotions ou tes spams, et à me suivre sur <a href="https://www.instagram.com/tigermama.fa/">@tigermama.fa</a>.</p>
+  <button class="back" onclick="location.reload()">Refaire le quiz</button>`;
+  show("s-result");
+}
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("start").onclick=()=>{i=0;ans=[];render();show("s-quiz")};
+$("prev").onclick=()=>{if(i>0){i--;render()}};
+$("mailform").addEventListener("submit",e=>{
+  e.preventDefault();const key=profile();
+  $("f-profil").value=P[key].nom;$("f-rep").value=ans.join("");
+  const u=new URLSearchParams(location.search);$("f-src").value=u.get("src")||u.get("utm_source")||document.referrer||"direct";
+  $("sendbtn").disabled=true;$("sendbtn").textContent="Un instant…";$("err").style.display="none";
+  fetch("https://hook.eu1.make.com/faqfhdb6dh56c3bugxgnpsb75wasnmbl",{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(e.target)).toString()})
+   .then(()=>{result(key,$("f-prenom").value.trim())})
+   .catch(()=>{$("err").style.display="block";$("sendbtn").disabled=false;$("sendbtn").textContent="Voir mon profil"});
+});
+</script>
+</body>
+</html>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz gratuit Tiger Mama : quel genre de tigresse es-tu ?</title>
+<meta name="description" content="8 questions, 2 minutes : découvre ton profil de maman et la première chose à changer dès ce soir.">
+<meta property="og:title" content="Quel genre de tigresse es-tu ? Le quiz gratuit Tiger Mama">
+<meta property="og:description" content="8 questions, 2 minutes, et ton plan pour souffler dès ce soir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;700;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbf3e8;--navy:#1d2547;--peach:#f2a98a;--peach2:#f6c6b0;--lav:#b7b4e0;--lav2:#d6d3f1;--tiger:#e2692b;--gold:#f2b632;--leaf:#2f7f6a;--pink:#ef7d9a;--cta:#c95a26;
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence baseFrequency='1.6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .18 0 0 0 0 .1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--navy);background:var(--peach2) var(--grain);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto;padding:24px 16px 60px}
+header{display:flex;align-items:center;gap:10px;font-family:Anton,sans-serif;letter-spacing:.04em;font-size:20px;text-transform:uppercase}
+header img{width:44px;height:44px}
+.card{position:relative;background:var(--paper) var(--grain);border-radius:22px;padding:28px 22px;margin-top:18px;box-shadow:0 2px 0 rgba(29,37,71,.08),0 14px 30px -12px rgba(29,37,71,.35),0 30px 60px -30px rgba(201,90,38,.35)}
+.card:before{content:"";position:absolute;inset:8px;border:2px dashed rgba(29,37,71,.14);border-radius:16px;pointer-events:none}
+h1,h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05;letter-spacing:.01em}
+h1{font-size:clamp(34px,8vw,52px)}
+h2{font-size:clamp(26px,6vw,36px)}
+.mark{font-family:"Permanent Marker",cursive;color:var(--tiger)}
+.lead{margin:14px 0 20px;font-size:18px}
+.hero-tiger{display:block;width:min(200px,55%);margin:0 auto 8px;animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.pills span{background:var(--lav2);border-radius:99px;padding:4px 12px;font-weight:700;font-size:14px}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--cta);color:#fff;font:900 18px Nunito,sans-serif;padding:15px 26px;border-radius:99px;text-decoration:none;box-shadow:0 5px 0 #8f3d17;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #8f3d17}
+.btn.full{width:100%;text-align:center}
+.btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.progress{height:10px;background:rgba(29,37,71,.12);border-radius:99px;overflow:hidden;margin:6px 0 18px}
+.progress i{display:block;height:100%;width:0;background:var(--tiger);border-radius:99px;transition:width .35s}
+.qnum{font-weight:900;font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--cta)}
+.q{font-size:22px;font-weight:900;margin:6px 0 16px;line-height:1.25}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid rgba(29,37,71,.15);border-radius:16px;padding:14px 16px;margin:0 0 10px;font:700 16px Nunito,sans-serif;color:var(--navy);cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.opt:hover{border-color:var(--tiger);transform:translateX(3px)}
+.opt.sel{background:var(--peach2);border-color:var(--tiger)}
+.back{background:none;border:0;color:var(--navy);font:700 15px Nunito,sans-serif;text-decoration:underline;cursor:pointer;margin-top:6px;padding:6px 0}
+label{display:block;font-weight:900;margin:14px 0 6px}
+input[type=text],input[type=email]{width:100%;padding:14px 16px;border-radius:14px;border:2px solid rgba(29,37,71,.2);font:16px Nunito,sans-serif;background:#fff;color:var(--navy)}
+input:focus{outline:none;border-color:var(--tiger)}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;margin:16px 0 18px}
+.check input{margin-top:4px;width:18px;height:18px;flex:none}
+.small{font-size:13px;opacity:.75;margin-top:12px}
+.hp{position:absolute;left:-9999px}
+.err{color:#b3261e;font-weight:700;margin-top:10px;display:none}
+.result-badge{display:inline-block;background:var(--navy);color:var(--paper);border-radius:99px;padding:5px 14px;font-weight:900;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.result h2{margin:12px 0 6px}
+.result h2 .mark{display:block;font-size:.7em;text-transform:none;margin-top:4px}
+.result p{margin:10px 0}
+.tips{margin:14px 0 0;padding:0;list-style:none;counter-reset:t}
+.tips li{position:relative;padding:10px 0 10px 46px;border-top:1px dashed rgba(29,37,71,.2)}
+.tips li:before{counter-increment:t;content:counter(t);position:absolute;left:0;top:10px;width:32px;height:32px;border-radius:50%;background:var(--gold);font:900 16px/32px Nunito;text-align:center}
+.offer{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center;margin-top:16px}
+.book{width:110px;aspect-ratio:520/736;border-radius:6px 10px 10px 6px;box-shadow:inset 6px 0 0 rgba(0,0,0,.15),0 10px 20px -8px rgba(29,37,71,.5);transform:rotate(-3deg);display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;color:#fff;font:400 15px/1.1 Anton,sans-serif;text-transform:uppercase;background-image:var(--grain)!important}
+.offer h3{font-family:Anton,sans-serif;font-weight:400;font-size:22px;text-transform:uppercase;line-height:1.1}
+.price{font-family:"Permanent Marker",cursive;color:var(--cta);font-size:22px}
+.more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.more a{display:block;background:#fff;border-radius:16px;padding:12px;text-decoration:none;color:var(--navy);border:2px solid rgba(29,37,71,.12);font-weight:700;font-size:15px}
+.more a:hover{border-color:var(--tiger)}
+.mini{display:block;width:40px;height:56px;float:left;margin-right:10px;border-radius:3px 6px 6px 3px;box-shadow:inset 4px 0 0 rgba(0,0,0,.15)}
+.more b{display:block;color:var(--cta)}
+footer{text-align:center;font-size:13px;margin-top:28px;opacity:.8}
+footer a{color:var(--navy)}
+[hidden]{display:none!important}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:420px){.card{padding:24px 16px}.offer{grid-template-columns:84px minmax(0,1fr)}.book{width:84px;font-size:13px}.more{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img class="tg" src="" alt="" width="44" height="44">Tiger Mama</header>
+
+  <!-- ÉCRAN 1 : ACCUEIL -->
+  <section class="card fade" id="s-intro">
+    <img class="hero-tiger tg" src="" alt="Tête de tigre en papier découpé" width="240" height="241">
+    <h1>Quel genre de <span class="mark">tigresse</span> es-tu&nbsp;?</h1>
+    <p class="lead">Matins qui déraillent, devoirs qui finissent en cris, charge mentale au plafond… 8 questions pour savoir comment tu fonctionnes vraiment, et la première chose à changer dès ce soir.</p>
+    <div class="pills"><span>8 questions</span><span>2 minutes</span><span>100 % gratuit</span></div>
+    <button class="btn full" id="start">Je commence le quiz</button>
+  </section>
+
+  <!-- ÉCRAN 2 : QUESTIONS -->
+  <section class="card" id="s-quiz" hidden>
+    <div class="qnum" id="qnum">Question 1 sur 8</div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="q" id="qtext"></div>
+    <div id="opts"></div>
+    <button class="back" id="prev" hidden>← Question précédente</button>
+  </section>
+
+  <!-- ÉCRAN 3 : EMAIL -->
+  <section class="card" id="s-mail" hidden>
+    <h2>Ton résultat est <span class="mark">prêt</span>&nbsp;!</h2>
+    <p class="lead">Dis-moi où t'envoyer la suite : ton profil s'affiche tout de suite, et je t'envoie par email les gestes Tiger Mama qui vont avec.</p>
+    <form name="quiz" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="mailform">
+      <input type="hidden" name="form-name" value="quiz">
+      <input type="hidden" name="subject" value="Nouvelle inscrite au quiz Tiger Mama">
+      <input type="hidden" name="profil" id="f-profil">
+      <input type="hidden" name="reponses" id="f-rep">
+      <input type="hidden" name="source" id="f-src">
+      <p class="hp"><label>Ne pas remplir <input name="bot-field"></label></p>
+      <label for="f-prenom">Ton prénom</label>
+      <input type="text" id="f-prenom" name="prenom" autocomplete="given-name" required>
+      <label for="f-email">Ton email</label>
+      <input type="email" id="f-email" name="email" autocomplete="email" required>
+      <label class="check"><input type="checkbox" name="consentement" value="oui" required> J'accepte de recevoir les emails de Tiger Mama (conseils, nouveautés, offres). Je peux me désinscrire en un clic quand je veux.</label>
+      <button class="btn full" type="submit" id="sendbtn">Voir mon profil</button>
+      <p class="err" id="err">Oups, l'envoi n'a pas marché. Vérifie ta connexion et réessaie.</p>
+      <p class="small">Ton email reste chez moi, jamais revendu ni partagé.</p>
+    </form>
+  </section>
+
+  <!-- ÉCRAN 4 : RÉSULTAT -->
+  <section class="card result" id="s-result" hidden></section>
+
+  <footer>Tiger Mama · une collection des Éditions Ta Bonne Mine · <a href="https://www.instagram.com/tigermama.fa/">@tigermama.fa</a></footer>
+</div>
+
+<script type="text/plain" id="tgb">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</script>
+<script>
+const IMG={"tiger":"data:image/webp;base64,"+document.getElementById("tgb").textContent.trim()};
+document.querySelectorAll("img.tg").forEach(i=>{i.onerror=()=>{const e=document.createElement("span");e.textContent="🐯";e.style.fontSize=i.classList.contains("hero-tiger")?"120px":"36px";e.style.display=i.classList.contains("hero-tiger")?"block":"inline";e.style.textAlign="center";i.replaceWith(e)};i.src=IMG.tiger});
+const LINKS={
+  trousse:"https://www.etsy.com/listing/4631478024",
+  mi:"https://www.etsy.com/listing/4631468853",
+  kit:"https://contact-tigermama.systeme.io/kit1tigermama"
+};
 // A = Chef d'orchestre, B = Pompière, C = Funambule, D = Tigresse qui s'éveille
 const Q=[
  {q:"7 h 45, il faut partir. Chez toi, ça ressemble à quoi ?",o:[
