@@ -237,7 +237,7 @@ $("prev").onclick=()=>{if(i>0){i--;render()}};
 $("mailform").addEventListener("submit",e=>{
   e.preventDefault();const key=profile();
   $("f-profil").value=P[key].nom;$("f-rep").value=ans.join("");
-  const u=new URLSearchParams(location.search);$("f-src").value=u.get("src")||u.get("utm_source")||document.referrer||"direct";
+  const u=new URLSearchParams(location.search);$("f-src").value=u.get("ref")||u.get("src")||u.get("utm_source")||document.referrer||"direct";
   $("sendbtn").disabled=true;$("sendbtn").textContent="Un instant…";$("err").style.display="none";
   fetch("https://hook.eu1.make.com/faqfhdb6dh56c3bugxgnpsb75wasnmbl",{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(e.target)).toString()})
    .then(()=>{result(key,$("f-prenom").value.trim())})
