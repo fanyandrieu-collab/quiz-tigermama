@@ -1,0 +1,38 @@
+name: Contrôle des pages Tiger Mama
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier les pages
+        id: check
+        run: |
+          fail=0
+          for url in \
+            "https://fanyandrieu-collab.github.io/quiz-tigermama/" \
+            "https://tigermama.fr/"; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$url" || echo 000)
+            echo "$url -> $code"
+            if [ "$code" != "200" ]; then
+              fail=1
+              echo "- $url : code $code" >> failures.md
+            fi
+          done
+          echo "fail=$fail" >> "$GITHUB_OUTPUT"
+
+      - name: Ouvrir une alerte si une page tombe
+        if: steps.check.outputs.fail == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          body=$(printf 'Une page Tiger Mama ne répond pas (contrôle horaire) :\n\n%s\n\nDétail : %s' "$(cat failures.md)" "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}")
+          gh issue create --title "Alerte : page Tiger Mama indisponible" --body "$body" || true
