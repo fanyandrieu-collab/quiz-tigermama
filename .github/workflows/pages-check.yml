@@ -20,7 +20,7 @@ jobs:
           for url in \
             "https://fanyandrieu-collab.github.io/quiz-tigermama/" \
             "https://tigermama.fr/"; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$url" || echo 000)
+            code=$(curl -s -L -o /dev/null -w '%{http_code}' --max-time 20 "$url" || echo 000)
             echo "$url -> $code"
             if [ "$code" != "200" ]; then
               fail=1
